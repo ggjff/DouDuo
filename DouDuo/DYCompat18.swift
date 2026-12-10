@@ -4,16 +4,16 @@
 // SwiftUI API。只把 deployment target 降到 18.0 的话，编译器会在这些调用处
 // 报错。本文件把它们包成带 `#available` 回退的扩展，调用处改用垫片：
 //
-// - ddGlassEffect：iOS 26+ 用 Liquid Glass，18–25 回退 .ultraThinMaterial
+// - ddGlassEffect：iOS 26+ 用 Liquid Glass，iOS 18 回退 .ultraThinMaterial
 //   （和 Theme.swift 的 ddGlassCircle / ddGlassCapsule、DouyinDuoLayout 的
 //   dyPanelGlass 同一套回退）。注意：不能直接把 SwiftUI 的 `Glass` 类型当
 //   参数传（Glass 本身只在 iOS 26+ 存在，签名里引用它在 deployment 18 下
 //   编不过），所以用自有的 DDGlassKind 枚举描述效果。
-// - ddScrollEdgeEffectHidden：iOS 26+ 透传，18–25 是空操作。
+// - ddScrollEdgeEffectHidden：iOS 26+ 透传，iOS 18 是空操作。
 // - ddToolbarMinimizationNever：iOS 27.1+ 透传（CI 注释把
 //   toolbarMinimizationBehavior 归到 27.1 API 一组；若上游证实它是 26 的，
-//   把这里的 27.1 改成 26.0 即可），18–27.0 是空操作。
-// - ddGlassProminentButtonStyle：iOS 26+ 用 .glassProminent，18–25 用
+//   把这里的 27.1 改成 26.0 即可），低于 27.1 是空操作。
+// - ddGlassProminentButtonStyle：iOS 26+ 用 .glassProminent，iOS 18 用
 //   .borderedProminent。
 //
 // 27.1 的折叠屏经典布局（reservedRegions / DeviceHinge / axisBehavior /
