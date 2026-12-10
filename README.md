@@ -14,7 +14,7 @@
 
 - **部署目标 26.0 → 18.0**（`project.yml`、`DouDuo.xcodeproj/project.pbxproj`）
 - 新增 **`DouDuo/DYCompat18.swift` 兼容层**，把 22 处 iOS 26/27 API 调用包起来，低版本自动降级：
-  - `glassEffect` / `glassProminent`：iOS 26+ 是真的液态玻璃，iOS 18–25 显示为磨砂材质（`.ultraThinMaterial` / `.borderedProminent`）
+  - `glassEffect` / `glassProminent`：iOS 26+ 是真的液态玻璃，iOS 18 上显示为磨砂材质（`.ultraThinMaterial` / `.borderedProminent`）
   - `scrollEdgeEffectHidden`、`toolbarMinimizationBehavior`：低版本上不生效（无操作）
 - **经典布局**仍需要 iOS 27.1 及以上，iOS 18 上不可用；其余默认 / 简洁 / 极简三种界面正常可用
 - 其余代码、接口、登录与播放逻辑与上游一致，未做功能改动
@@ -158,7 +158,7 @@ https://raw.githubusercontent.com/ggjff/DouDuo/main/apps.json
 
 ## 已知限制
 
-- **iOS 18–25 上的显示降级**（本 fork）：液态玻璃显示为磨砂材质，滚动边缘隐藏与导航栏最小化不生效；其余功能正常。已在 iPhone SE 3（iOS 18.7.3）上实测：打开、刷视频、登录都正常。
+- **iOS 18 上的显示降级**（本 fork）：液态玻璃显示为磨砂材质，滚动边缘隐藏与导航栏最小化不生效；其余功能正常。已在 iPhone SE 3（iOS 18.7.3）上实测：打开、刷视频、登录都正常。
 - **经典布局**需要 iOS 27.1 及以上，主要按 iPhone Duo 适配，普通 iPhone 和 iPad 也能用。
 - 抖音风控时会弹出官方验证页，通过后自动继续；抖音接口改版时需要跟着更新。
 
