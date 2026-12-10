@@ -1,0 +1,140 @@
+---
+name: Publish to SideStore source
+
+# 把 "Build unsigned IPA" 编出的未签名 IPA 发到 GitHub Release，
+# 并更新仓库根目录的 apps.json（SideStore / AltStore 源）。
+# 以后每次重新编译，源里自动变成新版，SideStore 会提示更新。
+#
+# 触发方式：
+#   - 自动：Build unsigned IPA 在 main 上跑成功后自动触发
+#   - 手动：Actions 里点 Run workflow，可指定一次已有的 build 运行 ID
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Build unsigned IPA 的运行 ID（留空则用最近一次成功的运行）"
+        required: false
+        default: ""
+  workflow_run:
+    workflows: ["Build unsigned IPA"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下载编译产物
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -n "${{ inputs.run_id }}" ]; then
+            RUN_ID="${{ inputs.run_id }}"
+          elif [ -n "${{ github.event.workflow_run.id }}" ]; then
+            RUN_ID="${{ github.event.workflow_run.id }}"
+          else
+            RUN_ID=$(gh api "repos/${{ github.repository }}/actions/workflows/build-unsigned.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id')
+          fi
+          echo "build run id: $RUN_ID"
+          gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[] | select(.name | startswith("DouDuo-")) | "\(.id) \(.name)"' > artifacts.txt
+          cat artifacts.txt
+          ART_ID=$(awk '{print $1}' artifacts.txt | head -1)
+          ART_NAME=$(awk '{print $2}' artifacts.txt | head -1)
+          [ -n "$ART_ID" ] || { echo "::error::这次 build 运行里没有找到 DouDuo- 开头的产物"; exit 1; }
+          echo "artifact: $ART_NAME ($ART_ID)"
+          gh api "repos/${{ github.repository }}/actions/artifacts/$ART_ID/zip" > artifact.zip
+          mkdir -p ipa-dir
+          unzip -o artifact.zip -d ipa-dir
+          IPA=$(find ipa-dir -name '*.ipa' | head -1)
+          [ -n "$IPA" ] || { echo "::error::产物里没有 .ipa"; exit 1; }
+          echo "ipa=$IPA" >> "$GITHUB_ENV"
+          echo "artifact_name=$ART_NAME" >> "$GITHUB_ENV"
+          ls -lh "$IPA"
+
+      - name: 发 Release 并更新 apps.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          IPA="$ipa"
+          IPA_NAME=$(basename "$IPA")
+          ART_NAME="$artifact_name"
+          VERSION=$(echo "$ART_NAME" | sed -E 's/^DouDuo-([0-9]+\.[0-9]+\.[0-9]+)-build.*/\1/')
+          BUILD=$(echo "$ART_NAME" | sed -E 's/^DouDuo-[0-9]+\.[0-9]+\.[0-9]+-build([0-9]+)-.*/\1/')
+          DATE8=$(echo "$ART_NAME" | sed -E 's/^.*-unsigned-([0-9]{8})$/\1/')
+          SIZE=$(stat -c%s "$IPA")
+          SHA256=$(shasum -a 256 "$IPA" | awk '{print $1}')
+          TAG="v${VERSION}-ios18-b${BUILD}"
+          DATE_ISO="${DATE8:0:4}-${DATE8:4:2}-${DATE8:6:2}T00:00:00Z"
+          echo "version=$VERSION build=$BUILD date=$DATE8 tag=$TAG size=$SIZE"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$IPA" --clobber
+          else
+            gh release create "$TAG" "$IPA" \
+              --title "DouDuo ${VERSION} (build ${BUILD}) · iOS 18 适配" \
+              --notes "未签名 IPA，iOS 18 适配版（deployment target 18.0，Liquid Glass 等 API 用兼容层降级）。用 SideStore / AltStore / 一键签自签后安装。SHA-256: ${SHA256}"
+          fi
+          DOWNLOAD_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/${IPA_NAME}"
+          python3 - "$DOWNLOAD_URL" "$VERSION" "$BUILD" "$DATE_ISO" "$SIZE" <<'PYEOF'
+          import json, sys
+          download_url, version, build, date_iso, size = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5])
+          repo = "ggjff/DouDuo"
+          icon = f"https://raw.githubusercontent.com/{repo}/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
+          desc = "第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。"
+          source = {
+              "name": "抖多 iOS 18",
+              "identifier": "com.ggjff.douduo.source",
+              "sourceURL": f"https://raw.githubusercontent.com/{repo}/main/apps.json",
+              "iconURL": icon,
+              "website": f"https://github.com/{repo}",
+              "apps": [
+                  {
+                      "name": "抖多",
+                      "bundleIdentifier": "me.rrmm.douduo",
+                      "developerName": "DouDuo",
+                      "subtitle": "第三方抖音客户端（iOS 18 适配）",
+                      "localizedDescription": desc,
+                      "iconURL": icon,
+                      "version": version,
+                      "versionDate": date_iso,
+                      "versionDescription": desc,
+                      "downloadURL": download_url,
+                      "size": size,
+                      "versions": [
+                          {
+                              "version": version,
+                              "date": date_iso,
+                              "localizedDescription": desc,
+                              "downloadURL": download_url,
+                              "size": size,
+                          }
+                      ],
+                  }
+              ],
+          }
+          with open("apps.json", "w", encoding="utf-8") as f:
+              json.dump(source, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print("apps.json written, downloadURL =", download_url)
+          PYEOF
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add apps.json
+          if git diff --cached --quiet; then
+            echo "apps.json 无变化"
+          else
+            git commit -m "Update SideStore source: DouDuo ${VERSION} build ${BUILD}"
+            git push
+          fi
+          echo "source_url=https://raw.githubusercontent.com/${{ github.repository }}/main/apps.json" >> "$GITHUB_STEP_SUMMARY"
+          echo "download_url=$DOWNLOAD_URL" >> "$GITHUB_STEP_SUMMARY"
