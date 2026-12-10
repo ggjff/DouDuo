@@ -21,7 +21,7 @@ struct DYChatComposer: View {
                 }
                     .font(.footnote)
                     .padding(.horizontal, 14).padding(.vertical, 8)
-                    .glassEffect(.regular, in: .capsule)
+                    .ddGlassEffect(.regular, in: .capsule)
                     .accessibilityIdentifier("douyin.messages.composer.error")
             }
             if emojiOpen {
@@ -65,7 +65,7 @@ struct DYChatComposer: View {
             }
             .padding(.trailing, 8)
             .frame(minHeight: 44)
-            .glassEffect(.regular, in: .capsule)
+            .ddGlassEffect(.regular, in: .capsule)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.height = $0 }
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("douyin.messages.composer")
@@ -198,12 +198,12 @@ private struct DYChatEmojiPanel: View {
                     .frame(width: 52, height: 36).contentShape(.rect)
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular, in: .capsule)
+            .ddGlassEffect(.regular, in: .capsule)
             .padding(8)
             .accessibilityLabel("删除")
             .accessibilityIdentifier("douyin.messages.composer.emoji.delete")
         }
-        .glassEffect(.regular, in: .rect(cornerRadius: 20))
+        .ddGlassEffect(.regular, in: RoundedRectangle(cornerRadius: 20))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("douyin.messages.composer.emojiPanel")
     }

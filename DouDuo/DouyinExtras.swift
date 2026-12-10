@@ -1266,7 +1266,7 @@ struct DYGrid: View {
                             .padding(.horizontal, 16).padding(.vertical, 10)
                     }
                     .buttonStyle(.plain)
-                    .glassEffect(.regular.interactive(), in: .capsule)
+                    .ddGlassEffect(.interactive, in: .capsule)
                     .padding(.bottom, 20)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .accessibilityIdentifier("douyin.author.jumpRecent")
