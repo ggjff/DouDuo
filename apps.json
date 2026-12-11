@@ -12,18 +12,18 @@
       "subtitle": "第三方抖音客户端（iOS 18 适配）",
       "localizedDescription": "第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
       "iconURL": "https://raw.githubusercontent.com/ggjff/DouDuo/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-      "version": "2.2.0",
-      "versionDate": "2026-12-10T00:00:00Z",
+      "version": "2.3.0",
+      "versionDate": "2026-12-11T00:00:00Z",
       "versionDescription": "第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
-      "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v2.2.0-ios18-b147/DouDuo-2.2.0-build147-unsigned.ipa",
-      "size": 22640771,
+      "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v2.3.0-ios18-b151/DouDuo-2.3.0-build151-unsigned.ipa",
+      "size": 22744746,
       "versions": [
         {
-          "version": "2.2.0",
-          "date": "2026-12-10T00:00:00Z",
+          "version": "2.3.0",
+          "date": "2026-12-11T00:00:00Z",
           "localizedDescription": "第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
-          "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v2.2.0-ios18-b147/DouDuo-2.2.0-build147-unsigned.ipa",
-          "size": 22640771
+          "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v2.3.0-ios18-b151/DouDuo-2.3.0-build151-unsigned.ipa",
+          "size": 22744746
         }
       ]
     }
