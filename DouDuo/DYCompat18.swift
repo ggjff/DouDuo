@@ -30,6 +30,10 @@ enum DDGlassKind {
     case interactive
     case interactiveEnabled(Bool)
     case identity
+    /// 上游 3.0 概念界面用的带色玻璃；iOS 18 回退同色半透明底。
+    case tint(Color)
+    /// 上游 3.0 概念界面用的透明玻璃；iOS 18 回退 ultraThinMaterial。
+    case clear
 }
 
 extension View {
@@ -45,9 +49,15 @@ extension View {
                 self.glassEffect(.regular.interactive(enabled), in: shape)
             case .identity:
                 self.glassEffect(.identity, in: shape)
+            case .tint(let color):
+                self.glassEffect(.regular.tint(color), in: shape)
+            case .clear:
+                self.glassEffect(.clear, in: shape)
             }
         } else if case .identity = kind {
             self
+        } else if case .tint(let color) = kind {
+            self.background(color, in: shape)
         } else {
             self.background(.ultraThinMaterial, in: shape)
         }
