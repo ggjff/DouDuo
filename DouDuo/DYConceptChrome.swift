@@ -710,3 +710,37 @@ struct DYConceptRailBackground: ViewModifier {
 extension View {
     func ddConceptRailBackground() -> some View { modifier(DYConceptRailBackground()) }
 }
+
+
+/// 右缘胶囊与系统状态列（时间/电池）同一中线，和简洁/极简的按钮列同一套算法：
+/// 列中线离窗口右缘 = 右侧安全区宽度 / 2 + 光学偏移。概念的两根胶囊本身贴窗口右缘
+/// （中线离右缘 edge + 胶囊宽 / 2），差多少就往左挪多少。没有右侧状态列时不动。
+struct DYStatusColumnAlign: ViewModifier {
+    let enabled: Bool
+    let tag: String
+    @Environment(\.appTheme) private var theme
+    @State private var lastProbe = ""
+
+    func body(content: Content) -> some View {
+        let column = DYDuoMetrics.windowRightInset
+        let shift = Self.shift(enabled: enabled, column: column, optical: theme.media.expandedRailOpticalInset)
+        return content
+            .padding(.trailing, shift)
+            .onAppear { log(column, shift) }
+            .onChange(of: shift) { _, v in log(column, v) }
+    }
+
+    static func shift(enabled: Bool, column: CGFloat, optical: CGFloat) -> CGFloat {
+        guard enabled, column > 20 else { return 0 }
+        let target = column / 2 + optical
+        let current = DYConceptMetrics.edge + DYConceptMetrics.width / 2
+        return min(max(0, target - current), 120)
+    }
+
+    private func log(_ column: CGFloat, _ shift: CGFloat) {
+        let probe = "\(tag) on=\(enabled) column=\(Int(column)) shift=\(Int(shift))"
+        guard probe != lastProbe else { return }
+        lastProbe = probe
+        DYLiveModel.log("DDRAILALIGN " + probe)
+    }
+}
