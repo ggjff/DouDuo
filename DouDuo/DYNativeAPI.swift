@@ -345,7 +345,7 @@ private struct DYRawCommentPage: Decodable {
 fileprivate struct DYRawURL: Decodable { let url_list: [String]?; let width: Double?; let height: Double? }
 fileprivate struct DYRawImage: Decodable { let origin_url: DYRawURL?; let medium_url: DYRawURL?; let thumb_url: DYRawURL?; let crop_url: DYRawURL? }
 fileprivate struct DYRawSticker: Decodable { let static_url: DYRawURL?; let animate_url: DYRawURL?; let width: Double?; let height: Double? }
-fileprivate struct DYRawUser: Decodable { let nickname: String?; let sec_uid: String?; let uid: DYFlexID?; let avatar_thumb: DYRawURL? }
+fileprivate struct DYRawUser: Decodable { let nickname: String?; let remark_name: String?; let unique_id: String?; let sec_uid: String?; let uid: DYFlexID?; let avatar_thumb: DYRawURL? }
 
 /// 抖音的 id 有时是字符串、有时是数字；数字超出安全整数范围时视为无效（与网页脚本 ddStableID 口径一致）
 fileprivate struct DYFlexID: Decodable {
@@ -390,7 +390,7 @@ fileprivate struct DYRawComment: Decodable {
             let an = Self.pick(s.animate_url) ?? st
             stk = DYCommentImage(thumb: st.u, full: an.u, w: s.width ?? st.w, h: s.height ?? st.h)
         }
-        return DYComment(id: cid?.value ?? "", text: text ?? "", name: user?.nickname ?? "",
+        return DYComment(id: cid?.value ?? "", text: text ?? "", name: [user?.nickname, user?.remark_name, user?.unique_id].compactMap { $0 }.first { !$0.isEmpty } ?? "",
                          avatar: user?.avatar_thumb?.url_list?.first, digg: digg_count ?? 0,
                          time: create_time ?? 0, replies: topLevel ? (reply_comment_total ?? 0) : 0, ip: ip_label,
                          sec: user?.sec_uid, userDigged: user_digged ?? 0, images: images, sticker: stk,
@@ -419,6 +419,11 @@ extension DYNative {
                 if ins, let rc = c.reply_comment, !rc.isEmpty { m.pinned = rc.map { $0.model(topLevel: false) } }
                 return m
             }
+            // 接口把用户信息剥掉时（昵称全空、只剩头像和正文）交给网页兜底，网页带完整 cookie/指纹通常能拿到昵称
+            if !items.isEmpty, items.allSatisfy({ $0.name.isEmpty }) {
+                DYLiveModel.log("DDNATIVE comment stripped n=\(items.count), fallback to web")
+                return nil
+            }
             DYLiveModel.log("DDNATIVE comment ok n=\(items.count) ms=\(r.ms)")
             return (items, p.cursor ?? 0, (p.has_more ?? 0) != 0, p.total ?? 0)
         } catch {
@@ -437,6 +442,7 @@ extension DYNative {
                   let p = try? JSONDecoder().decode(DYRawCommentPage.self, from: r.data), (p.status_code ?? 0) == 0,
                   p.comments != nil else { continue }
             let items = (p.comments ?? []).map { $0.model(topLevel: false) }
+            if !items.isEmpty, items.allSatisfy({ $0.name.isEmpty }) { continue }
             DYLiveModel.log("DDNATIVE reply ok n=\(items.count) ms=\(r.ms)")
             return (items, p.cursor ?? 0, (p.has_more ?? 0) != 0)
         }

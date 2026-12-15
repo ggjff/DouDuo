@@ -595,7 +595,7 @@ extension DouyinBridge {
       const o = cmapImg(x.origin_url) || m;
       return m ? { thumb: m.u, full: o.u, w: o.w || m.w, h: o.h || m.h } : null;
     }).filter(Boolean);
-    const cmap = c => c ? ({ id: typeof c.cid === 'string' ? c.cid : Number.isSafeInteger(c.cid) ? String(c.cid) : '', text: c.text || '', name: (c.user && c.user.nickname) || '', sec: (c.user && c.user.sec_uid) || null, avatar: c.user && first(c.user.avatar_thumb),
+    const cmap = c => c ? ({ id: typeof c.cid === 'string' ? c.cid : Number.isSafeInteger(c.cid) ? String(c.cid) : '', text: c.text || '', name: (c.user && (c.user.nickname || c.user.remark_name || c.user.unique_id)) || '', sec: (c.user && c.user.sec_uid) || null, avatar: c.user && first(c.user.avatar_thumb),
       digg: c.digg_count || 0, time: c.create_time || Math.floor(Date.now() / 1000), replies: 0, ip: c.ip_label || null,
       images: cmapImages(c) }) : null;
     """#
@@ -854,7 +854,7 @@ extension DouyinBridge {
     const ddStableID = v => typeof v === 'string' ? (v && v !== '0' ? v : null) : Number.isSafeInteger(v) && v > 0 ? String(v) : null;
     const ddCommentID = c => [c.cid, c.user && c.user.uid, c.reply_id, c.reply_to_reply_id].some(v => typeof v === 'number' && !Number.isSafeInteger(v)) ? '' : ddStableID(c.cid) || '';
     const items = (d.comments || []).map(c => ({
-      id: ddCommentID(c), text: c.text || '', name: (c.user && c.user.nickname) || '', sec: (c.user && c.user.sec_uid) || null, avatar: c.user && first(c.user.avatar_thumb),
+      id: ddCommentID(c), text: c.text || '', name: (c.user && (c.user.nickname || c.user.remark_name || c.user.unique_id)) || '', sec: (c.user && c.user.sec_uid) || null, avatar: c.user && first(c.user.avatar_thumb),
       digg: c.digg_count || 0, time: c.create_time || 0, replies: 0, ip: c.ip_label || null,
       images: ddImages(c), sticker: ddSticker(c),
       uid: ddStableID(c.user && c.user.uid),
