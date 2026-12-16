@@ -89,7 +89,7 @@ jobs:
           import json, sys
           download_url, version, build, date_iso, size = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5])
           repo = "ggjff/DouDuo"
-          icon = f"https://raw.githubusercontent.com/{repo}/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
+          icon = f"https://raw.githubusercontent.com/{repo}/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024-light.png?v=v{version}-b{build}"
           desc = "第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。"
           source = {
               "name": "抖多 iOS 18",
