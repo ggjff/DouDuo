@@ -8,7 +8,7 @@ enum DYCacheLimit {
     static let key = "douduo_cache_limit_mb_v1"
     /// 单位 MB，0 = 不限制。512 MB 档给空间紧的手机：超大的长视频边下边播会被提前回收，重看时要重下
     static let options = [100, 200, 500, 1024, 2048, 5120, 10240, 0]
-    static let defaultMB = 1024
+    static let defaultMB = 200
     /// 定期检查间隔（秒）
     static let interval = 120
 

@@ -91,6 +91,85 @@ actor DYStorageFiles {
         return total
     }
 
+    /// 设置页轻量统计：只枚举 video/offline/images/web 四类已知目录，
+    /// 跳过 bundle/Documents/其他（口径与 scan() 四类之和一致）。
+    /// 结果缓存 60 秒，重复打开设置不重扫。
+    private var settingsCache: (date: Date, bytes: Int64)?
+
+    func settingsCacheBytes(
+        home: URL = URL(fileURLWithPath: NSHomeDirectory(),
+                        isDirectory: true)
+    ) throws -> Int64 {
+        if let cached = settingsCache,
+           Date().timeIntervalSince(cached.date) < 60 {
+            return cached.bytes
+        }
+        var total: Int64 = 0
+        func add(_ relative: String) throws {
+            _ = try Self.enumerateFiles(
+                in: home.appendingPathComponent(relative,
+                                                isDirectory: true)
+            ) { _, _, bytes in total += bytes }
+        }
+        // video / offline / images / web 已知目录
+        for dir in ["Library/Caches/dd-videos",
+                    "tmp/dd-video-work",
+                    "Library/Application Support/\(Self.offlineDirectoryName)",
+                    "tmp/\(Self.offlineWorkDirectoryName)",
+                    "Library/Caches/ImageCache",
+                    "Library/Caches/dd-chat-images",
+                    "Library/Caches/chat-snapshots",
+                    "Library/WebKit",
+                    "tmp/WebKit",
+                    "Library/Caches/dd-url-cache",
+                    "Library/Caches/WebKit"] {
+            try add(dir)
+        }
+        // tmp 顶层：旧版视频工作目录 + 系统半截下载（只列顶层）
+        let tmp = home.appendingPathComponent("tmp", isDirectory: true)
+        if let items = try? FileManager.default.contentsOfDirectory(
+            at: tmp, includingPropertiesForKeys: nil) {
+            for item in items {
+                let name = item.lastPathComponent
+                if Self.isLegacyVideoWork(name)
+                    || name.hasPrefix("CFNetworkDownload_") {
+                    _ = try Self.enumerateFiles(in: item) {
+                        _, _, bytes in total += bytes
+                    }
+                }
+            }
+        }
+        // Caches 顶层：WebKit 相关目录（含 <bundle-id> 下的网页缓存）
+        let caches = home.appendingPathComponent(
+            "Library/Caches", isDirectory: true)
+        if let items = try? FileManager.default.contentsOfDirectory(
+            at: caches, includingPropertiesForKeys: nil) {
+            for item in items {
+                let name = item.lastPathComponent
+                if name.hasPrefix("com.apple.WebKit.") {
+                    _ = try Self.enumerateFiles(in: item) {
+                        _, _, bytes in total += bytes
+                    }
+                } else if !["dd-videos", "ImageCache",
+                             "dd-chat-images", "chat-snapshots",
+                             "dd-url-cache", "WebKit"].contains(name),
+                          let subs = try? FileManager.default
+                    .contentsOfDirectory(at: item,
+                                         includingPropertiesForKeys: nil) {
+                    for sub in subs
+                    where sub.lastPathComponent == "dd-url-cache"
+                        || sub.lastPathComponent == "WebKit" {
+                        _ = try Self.enumerateFiles(in: sub) {
+                            _, _, bytes in total += bytes
+                        }
+                    }
+                }
+            }
+        }
+        settingsCache = (Date(), total)
+        return total
+    }
+
     private static func enumerateFiles(in directory: URL, visit: (URL, Int, Int64) -> Void) throws -> Bool {
         let keys: [URLResourceKey] = [.isRegularFileKey, .totalFileAllocatedSizeKey, .fileAllocatedSizeKey, .fileSizeKey]
         let resourceKeys = Set(keys)

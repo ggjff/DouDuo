@@ -326,8 +326,12 @@ struct DYSettingsScreen: View {
 
     /// 只算缓存（视频 + 离线 + 图片 + 网页数据），不含 App 本体
     private func loadCacheSize() async {
-        guard let u = try? await DYStorageFiles.shared.scan() else { return }
-        cacheBytes = [.video, .offline, .images, .web].reduce(Int64(0)) { $0 + (u.categories[$1] ?? 0) }
+        // 先让 sheet 动画和首帧渲染完，再轻量统计缓存大小
+        try? await Task.sleep(for: .milliseconds(400))
+        guard !Task.isCancelled,
+              let bytes = try? await DYStorageFiles.shared
+                  .settingsCacheBytes() else { return }
+        cacheBytes = bytes
     }
 }
 
