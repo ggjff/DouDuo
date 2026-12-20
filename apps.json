@@ -2,7 +2,7 @@
   "name": "抖多 iOS 18",
   "identifier": "com.ggjff.douduo.source",
   "sourceURL": "https://raw.githubusercontent.com/ggjff/DouDuo/main/apps.json",
-  "iconURL": "https://raw.githubusercontent.com/ggjff/DouDuo/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024-light.png?v=v3.0.6-b158",
+  "iconURL": "https://raw.githubusercontent.com/ggjff/DouDuo/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024-light.png?v=v3.1.0-b159",
   "website": "https://github.com/ggjff/DouDuo",
   "apps": [
     {
@@ -11,19 +11,19 @@
       "developerName": "DouDuo",
       "subtitle": "第三方抖音客户端（iOS 18 适配）",
       "localizedDescription": "第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
-      "iconURL": "https://raw.githubusercontent.com/ggjff/DouDuo/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024-light.png?v=v3.0.6-b158",
-      "version": "3.0.6",
-      "versionDate": "2026-12-19T00:00:00Z",
+      "iconURL": "https://raw.githubusercontent.com/ggjff/DouDuo/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024-light.png?v=v3.1.0-b159",
+      "version": "3.1.0",
+      "versionDate": "2026-12-20T00:00:00Z",
       "versionDescription": "第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
-      "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v3.0.6-ios18-b158/DouDuo-3.0.6-build158-unsigned.ipa",
-      "size": 24959277,
+      "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v3.1.0-ios18-b159/DouDuo-3.1.0-build159-unsigned.ipa",
+      "size": 25014978,
       "versions": [
         {
-          "version": "3.0.6",
-          "date": "2026-12-19T00:00:00Z",
+          "version": "3.1.0",
+          "date": "2026-12-20T00:00:00Z",
           "localizedDescription": "第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
-          "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v3.0.6-ios18-b158/DouDuo-3.0.6-build158-unsigned.ipa",
-          "size": 24959277
+          "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v3.1.0-ios18-b159/DouDuo-3.1.0-build159-unsigned.ipa",
+          "size": 25014978
         }
       ]
     }
