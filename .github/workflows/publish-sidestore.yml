@@ -86,11 +86,35 @@ jobs:
           fi
           DOWNLOAD_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/${IPA_NAME}"
           python3 - "$DOWNLOAD_URL" "$VERSION" "$BUILD" "$DATE_ISO" "$SIZE" <<'PYEOF'
-          import json, sys
+          import json, os, re, sys
           download_url, version, build, date_iso, size = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5])
           repo = "ggjff/DouDuo"
           icon = f"https://raw.githubusercontent.com/{repo}/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024-light.png?v=v{version}-b{build}"
-          desc = "第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。"
+          base_desc = "第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。"
+          # 更新日志：读上游 docs/releases/vX.Y.Z.md，只取功能/修复/优化条目
+          desc = base_desc
+          notes_path = f"docs/releases/v{version}.md"
+          if os.path.exists(notes_path):
+              sections, current = [], None
+              for raw in open(notes_path, encoding="utf-8"):
+                  line = raw.strip()
+                  if line.startswith("## "):
+                      title = line[3:].strip()
+                      current = [] if title in ("新增功能", "修复", "优化") else None
+                      if current is not None:
+                          sections.append((title, current))
+                  elif current is not None and line.startswith("- "):
+                      text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line[2:]).strip()
+                      if text:
+                          current.append(text)
+              parts = [f"{version} 更新日志"]
+              for title, items in sections:
+                  if items:
+                      parts.append(f"【{title}】")
+                      parts.extend(f"- {item}" for item in items)
+              if len(parts) > 1:
+                  desc = "\n".join(parts) + "\n\n" + base_desc
+          print("localizedDescription:\n" + desc)
           source = {
               "name": "抖多 iOS 18",
               "identifier": "com.ggjff.douduo.source",
