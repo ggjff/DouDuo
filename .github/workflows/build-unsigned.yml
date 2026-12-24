@@ -17,7 +17,7 @@ jobs:
     # toolbarMinimizationBehavior 等），只有 Xcode 27 镜像能编。xcode-27 是 GitHub 官方的 runner 标签
     # （见 actions/runner-images：Xcode 27 GA，默认 Xcode 27.1，带 iOS 27 SDK）。
     runs-on: xcode-27
-    timeout-minutes: 90
+    timeout-minutes: 120
 
     steps:
       - uses: actions/checkout@v4
