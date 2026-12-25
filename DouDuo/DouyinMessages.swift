@@ -4175,7 +4175,7 @@ struct DYForwardScreen: View {
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(width: min(560, room), height: bubbleHeight > 0 ? min(bubbleHeight, limit) : limit)
                 .clipShape(shape)
-                .glassEffect(.regular.tint(Color.black.opacity(0.6)), in: shape)
+                .ddGlassEffect(.tint(Color.black.opacity(0.6)), in: shape)
                 .frame(width: room)
                 .padding(capsuleOnLeft ? .trailing : .leading, 10)
                 .padding(.bottom, bottom)
