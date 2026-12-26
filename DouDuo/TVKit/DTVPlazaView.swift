@@ -149,7 +149,7 @@ struct DTVPlazaView: View {
 /// 底部浮条的玻璃底；iOS 26 以下用磨砂
 private struct DTVPlazaDockGlass: ViewModifier {
     func body(content: Content) -> some View {
-        if #available(iOS 26, *) { content.glassEffect(.regular, in: .capsule) } else { content.background(.ultraThinMaterial, in: Capsule()) }
+        if #available(iOS 26, *) { content.ddGlassEffect(.regular, in: .capsule) } else { content.background(.ultraThinMaterial, in: Capsule()) }
     }
 }
 
