@@ -110,10 +110,21 @@ jobs:
           echo "===== iOS 18 compat transforms + version + release notes"
           python3 <<'PYEOF'
           import pathlib, re
+          # extend compat layer with tint+interactive kind (upstream 3.3.0 Theme)
+          cp = pathlib.Path("DouDuo/DYCompat18.swift")
+          ct = cp.read_text(encoding="utf-8")
+          if "tintInteractive" not in ct:
+              ct = ct.replace("case tint(Color)\n", "case tint(Color)\n    /// 上游 3.3.0 Theme 用的带色可交互玻璃；iOS 18 回退同色半透明底。\n    case tintInteractive(Color)\n", 1)
+              ct = ct.replace("self.glassEffect(.regular.tint(color), in: shape)\n", "self.glassEffect(.regular.tint(color), in: shape)\n            case .tintInteractive(let color):\n                self.glassEffect(.regular.tint(color).interactive(), in: shape)\n", 1)
+              ct = ct.replace("} else if case .tint(let color) = kind {", "} else if case .tintInteractive(let color) = kind {\n            self.background(color, in: shape)\n        } else if case .tint(let color) = kind {", 1)
+              assert "tintInteractive" in ct
+              cp.write_text(ct, encoding="utf-8")
+              print("compat layer: added tintInteractive")
           subs = [
+              (r"\.glassEffect\(\.regular\.tint\((.*)\)\.interactive\(\), in:", r".ddGlassEffect(.tintInteractive(\1), in:"),
               (r"\.glassEffect\(\.regular\.interactive\(\), in:", ".ddGlassEffect(.interactive, in:"),
               (r"\.glassEffect\(\.regular\.interactive\(([^()]+)\), in:", r".ddGlassEffect(.interactiveEnabled(\1), in:"),
-              (r"\.glassEffect\(\.regular\.tint\(([^()]+)\), in:", r".ddGlassEffect(.tint(\1), in:"),
+              (r"\.glassEffect\(\.regular\.tint\((.*)\), in:", r".ddGlassEffect(.tint(\1), in:"),
               (r"\.glassEffect\(\.(regular|identity|clear), in:", r".ddGlassEffect(.\1, in:"),
               (r"\.glassEffect\(in:", ".ddGlassEffect(.regular, in:"),
               (r"\.scrollEdgeEffectHidden\(", ".ddScrollEdgeEffectHidden("),
