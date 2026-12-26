@@ -2,7 +2,7 @@
   "name": "抖多 iOS 18",
   "identifier": "com.ggjff.douduo.source",
   "sourceURL": "https://raw.githubusercontent.com/ggjff/DouDuo/main/apps.json",
-  "iconURL": "https://raw.githubusercontent.com/ggjff/DouDuo/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024-light.png?v=v3.2.0-b162",
+  "iconURL": "https://raw.githubusercontent.com/ggjff/DouDuo/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024-light.png?v=v3.3.0-b163",
   "website": "https://github.com/ggjff/DouDuo",
   "apps": [
     {
@@ -10,20 +10,20 @@
       "bundleIdentifier": "me.rrmm.douduo",
       "developerName": "DouDuo",
       "subtitle": "第三方抖音客户端（iOS 18 适配）",
-      "localizedDescription": "3.2.0 更新日志\n【新增功能】\n- 电视遥控器：手机控制整个电视，一键打开抖多 TV；能看到电视正在放哪条，可以点赞、收藏、转发\n- 安装到电视：同一个 Wi‑Fi 下，把抖多 TV、果多 TV 直接装进安卓电视或盒子\n- 电视桌面和电视壁纸：给电视装 Aerial 桌面（随时能恢复），把手机里的图片、视频或抖音链接设成电视壁纸\n- 壁纸广场：浏览大家分享的电视壁纸，一键传到电视，也能下载到相册；上传可匿名\n- 转发面板可以直接「设为电视壁纸」或「发到壁纸广场」\n- 视频弹幕显示官方表情，输入条加了表情面板\n【优化】\n- 设置归成几类，点进去再看；「更多」里加了壁纸广场入口\n【修复】\n- 登录被抖音作废时会提示重新登录\n- 概念模式：右侧按钮让开时间和电量，胶囊不会过大\n- 评论面板开合时，右侧按钮不再压在面板上\n\n第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
-      "iconURL": "https://raw.githubusercontent.com/ggjff/DouDuo/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024-light.png?v=v3.2.0-b162",
-      "version": "3.2.0",
-      "versionDate": "2026-12-25T00:00:00Z",
-      "versionDescription": "3.2.0 更新日志\n【新增功能】\n- 电视遥控器：手机控制整个电视，一键打开抖多 TV；能看到电视正在放哪条，可以点赞、收藏、转发\n- 安装到电视：同一个 Wi‑Fi 下，把抖多 TV、果多 TV 直接装进安卓电视或盒子\n- 电视桌面和电视壁纸：给电视装 Aerial 桌面（随时能恢复），把手机里的图片、视频或抖音链接设成电视壁纸\n- 壁纸广场：浏览大家分享的电视壁纸，一键传到电视，也能下载到相册；上传可匿名\n- 转发面板可以直接「设为电视壁纸」或「发到壁纸广场」\n- 视频弹幕显示官方表情，输入条加了表情面板\n【优化】\n- 设置归成几类，点进去再看；「更多」里加了壁纸广场入口\n【修复】\n- 登录被抖音作废时会提示重新登录\n- 概念模式：右侧按钮让开时间和电量，胶囊不会过大\n- 评论面板开合时，右侧按钮不再压在面板上\n\n第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
-      "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v3.2.0-ios18-b162/DouDuo-3.2.0-build162-unsigned.ipa",
-      "size": 25788476,
+      "localizedDescription": "3.3.0 更新日志\n【新增功能】\n- 「我的」里长按或多选，可以把自己的作品发到壁纸广场，不受下载开关限制\n- 壁纸广场横屏、竖屏都收，可以按横竖筛选\n- 不连电视也能逛壁纸广场、分享作品\n- 抖音作品显示原作者和原链接，可以复制，也能直接看原视频\n【优化】\n- 壁纸广场换新界面：首张放大，分类浮在底部，排序和横竖收进「更多」\n- 分享别人的作品前会先确认作者开放了下载，没开放的不能分享\n【修复】\n- 双击点赞的爱心出现在手指位置（感谢 @huami1314）\n- 电视壁纸支持连接多台电视，选哪台传哪台\n\n第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
+      "iconURL": "https://raw.githubusercontent.com/ggjff/DouDuo/main/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024-light.png?v=v3.3.0-b163",
+      "version": "3.3.0",
+      "versionDate": "2026-12-26T00:00:00Z",
+      "versionDescription": "3.3.0 更新日志\n【新增功能】\n- 「我的」里长按或多选，可以把自己的作品发到壁纸广场，不受下载开关限制\n- 壁纸广场横屏、竖屏都收，可以按横竖筛选\n- 不连电视也能逛壁纸广场、分享作品\n- 抖音作品显示原作者和原链接，可以复制，也能直接看原视频\n【优化】\n- 壁纸广场换新界面：首张放大，分类浮在底部，排序和横竖收进「更多」\n- 分享别人的作品前会先确认作者开放了下载，没开放的不能分享\n【修复】\n- 双击点赞的爱心出现在手指位置（感谢 @huami1314）\n- 电视壁纸支持连接多台电视，选哪台传哪台\n\n第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
+      "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v3.3.0-ios18-b163/DouDuo-3.3.0-build163-unsigned.ipa",
+      "size": 25932210,
       "versions": [
         {
-          "version": "3.2.0",
-          "date": "2026-12-25T00:00:00Z",
-          "localizedDescription": "3.2.0 更新日志\n【新增功能】\n- 电视遥控器：手机控制整个电视，一键打开抖多 TV；能看到电视正在放哪条，可以点赞、收藏、转发\n- 安装到电视：同一个 Wi‑Fi 下，把抖多 TV、果多 TV 直接装进安卓电视或盒子\n- 电视桌面和电视壁纸：给电视装 Aerial 桌面（随时能恢复），把手机里的图片、视频或抖音链接设成电视壁纸\n- 壁纸广场：浏览大家分享的电视壁纸，一键传到电视，也能下载到相册；上传可匿名\n- 转发面板可以直接「设为电视壁纸」或「发到壁纸广场」\n- 视频弹幕显示官方表情，输入条加了表情面板\n【优化】\n- 设置归成几类，点进去再看；「更多」里加了壁纸广场入口\n【修复】\n- 登录被抖音作废时会提示重新登录\n- 概念模式：右侧按钮让开时间和电量，胶囊不会过大\n- 评论面板开合时，右侧按钮不再压在面板上\n\n第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
-          "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v3.2.0-ios18-b162/DouDuo-3.2.0-build162-unsigned.ipa",
-          "size": 25788476
+          "version": "3.3.0",
+          "date": "2026-12-26T00:00:00Z",
+          "localizedDescription": "3.3.0 更新日志\n【新增功能】\n- 「我的」里长按或多选，可以把自己的作品发到壁纸广场，不受下载开关限制\n- 壁纸广场横屏、竖屏都收，可以按横竖筛选\n- 不连电视也能逛壁纸广场、分享作品\n- 抖音作品显示原作者和原链接，可以复制，也能直接看原视频\n【优化】\n- 壁纸广场换新界面：首张放大，分类浮在底部，排序和横竖收进「更多」\n- 分享别人的作品前会先确认作者开放了下载，没开放的不能分享\n【修复】\n- 双击点赞的爱心出现在手指位置（感谢 @huami1314）\n- 电视壁纸支持连接多台电视，选哪台传哪台\n\n第三方抖音客户端，iOS 18 适配版：deployment target 降到 18.0，Liquid Glass、scrollEdgeEffect 等 iOS 26/27 API 用兼容层降级，iOS 18 上以磨砂材质代替液态玻璃。",
+          "downloadURL": "https://github.com/ggjff/DouDuo/releases/download/v3.3.0-ios18-b163/DouDuo-3.3.0-build163-unsigned.ipa",
+          "size": 25932210
         }
       ]
     }
