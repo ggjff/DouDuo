@@ -350,7 +350,6 @@ fileprivate struct DYRawTextExtra: Decodable {
         return DYMention(start: s, end: e, sec: sec_uid, uid: user_id?.value)
     }
 }
-fileprivate struct DYRawUser: Decodable { let nickname: String?; let sec_uid: String?; let uid: DYFlexID?; let avatar_thumb: DYRawURL? }
 
 /// 抖音的 id 有时是字符串、有时是数字；数字超出安全整数范围时视为无效（与网页脚本 ddStableID 口径一致）
 fileprivate struct DYFlexID: Decodable {

@@ -6753,6 +6753,9 @@ struct DYCommentPanel: View {
         return false
     }
 
+    /// 评论列表小字颜色：iOS 18 毛玻璃面板上系统次级灰不显，改明确颜色（深色白 72% / 浅色黑 55%）。
+    private var commentSecondary: Color { scheme == .dark ? .white.opacity(0.72) : .black.opacity(0.55) }
+
     private func rowBody(_ c: DYComment) -> some View {
         HStack(alignment: .top, spacing: 10) {
             authorLink(c) {
@@ -6762,7 +6765,7 @@ struct DYCommentPanel: View {
             }
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 4) {
-                    authorLink(c) { Text(c.name).font(.caption.weight(.semibold)).lineLimit(1) }
+                    authorLink(c) { Text(c.name.isEmpty ? "抖音用户" : c.name).font(.caption.weight(.semibold)).lineLimit(1) }
                     if isVideoAuthor(c) {
                         Text("作者").font(.system(size: 10, weight: .semibold))
                             .foregroundStyle(.white)
@@ -6776,7 +6779,7 @@ struct DYCommentPanel: View {
                             .accessibilityIdentifier("douyin.comment.replyto")
                     }
                 }
-                .foregroundStyle(.themeTextSecondary)
+                .foregroundStyle(commentSecondary)
                 if !c.text.isEmpty {
                     DYEmojiStore.shared.rich(translated[c.id] ?? c.text, mentions: translated[c.id] == nil ? c.mentions : nil)
                         .font(.subheadline).foregroundStyle(.themeTextPrimary)
@@ -6788,7 +6791,7 @@ struct DYCommentPanel: View {
                             return .handled
                         })
                     if translated[c.id] != nil {
-                        Text("已翻译 · 长按查看原文").font(.caption2).foregroundStyle(.themeTextSecondary)
+                        Text("已翻译 · 长按查看原文").font(.caption2).foregroundStyle(commentSecondary)
                             .accessibilityIdentifier("douyin.comment.translated")
                     }
                 }
@@ -6797,7 +6800,7 @@ struct DYCommentPanel: View {
                     Text(DYFormat.time(c.time))
                     if let ip = c.ip, !ip.isEmpty { Text(ip) }
                 }
-                .font(.caption2).foregroundStyle(.themeTextSecondary)
+                .font(.caption2).foregroundStyle(commentSecondary)
             }
             Spacer(minLength: 4)
             if !DYPendingSend.isLocal(c.id) { commentDigg(c) }
@@ -6812,7 +6815,7 @@ struct DYCommentPanel: View {
                 Image(systemName: on ? "heart.fill" : "heart").font(.caption)
                 Text(DYFormat.count(max(0, n))).font(.caption2)
             }
-            .foregroundStyle(on ? theme.status.danger.color(for: scheme) : Color.themeTextSecondary)
+            .foregroundStyle(on ? theme.status.danger.color(for: scheme) : commentSecondary)
             .frame(minWidth: 32, minHeight: 36)
             .contentShape(Rectangle())
         }
@@ -6854,19 +6857,19 @@ struct DYCommentPanel: View {
             ForEach(got) { r in row(r, parent: c.id).id(r.id) }
             if replyErr[c.id] != nil {
                 Button { replyErr[c.id] = nil; Task { await loadReplies(c) } } label: {
-                    Text("回复加载失败，点此重试").font(.caption).foregroundStyle(.themeTextSecondary)
+                    Text("回复加载失败，点此重试").font(.caption).foregroundStyle(commentSecondary)
                 }
                 .buttonStyle(.plain)
                 .padding(.top, 12)
             } else if replies[c.id] == nil || (replyMore[c.id] ?? false) {
                 Button { Task { await loadReplies(c) } } label: {
                     HStack(spacing: 6) {
-                        Rectangle().fill(Color.secondary.opacity(0.5)).frame(width: 18, height: 1)
+                        Rectangle().fill(commentSecondary.opacity(0.7)).frame(width: 18, height: 1)
                         Text(replies[c.id] == nil ? "展开 \(c.replies) 条回复" : "展开更多回复")
                         if replyLoading.contains(c.id) { ProgressView().controlSize(.mini) }
                         Spacer(minLength: 0)
                     }
-                    .font(.caption.weight(.medium)).foregroundStyle(.themeTextSecondary)
+                    .font(.caption.weight(.medium)).foregroundStyle(commentSecondary)
                     .contentShape(Rectangle())   // 同一行的空白处也能点开
                 }
                 .buttonStyle(.plain)
